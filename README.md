@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AccelMinds Solutions website
 
-## Getting Started
+The marketing site for [accelmindssolutions.com](https://accelmindssolutions.com), built with Next.js 16 (App Router), TypeScript and Tailwind CSS v4.
 
-First, run the development server:
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # then fill in SMTP values for the contact form
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Production check: `npm run build && npm start`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where things live
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| What | File |
+|---|---|
+| Contact details, nav, stats, platform login URL | `content/site.ts` |
+| The 5 programs (text, key areas, duration) | `content/programs.ts` |
+| Client logos and testimonials | `content/social-proof.ts`, logos in `public/clients/` |
+| Methodology strengths and engagement steps | `content/strengths.ts` |
+| FAQs | `content/faq.ts` |
+| Brand logo and favicon | `public/brand/`, `app/icon.png`, `app/apple-icon.png` |
+| Contact form email sending | `app/api/contact/route.ts` |
 
-## Learn More
+Most text changes only need an edit in `content/`.
 
-To learn more about Next.js, take a look at the following resources:
+## Contact form
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Enquiries are emailed to `CONTACT_TO` (default `accelminds.contact@gmail.com`) over SMTP. For Gmail:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Turn on 2-Step Verification on the Gmail account.
+2. Create an App Password (Google Account → Security → App passwords).
+3. Set `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=465`, `SMTP_USER=<gmail>`, `SMTP_PASS=<app password>`.
 
-## Deploy on Vercel
+Without these variables, the form opens the visitor's email app with the enquiry pre-filled instead.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploy (Vercel, recommended)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push this folder to a GitHub repository and import it in Vercel.
+2. Add the environment variables from `.env.example`.
+3. In Vercel → Domains, add `accelmindssolutions.com`, then update the DNS records at the current registrar (Hostinger) as Vercel instructs.
+
+## Notes
+
+- **Contact form:** enquiries go to the Gmail inbox over SMTP once `SMTP_*` is set. Until then, the form opens the visitor's own email app with the enquiry filled in, addressed to `accelminds.contact@gmail.com`.
+- **Platform screenshots** in `public/platform/` come from the SR University college-admin view. The admin's name and the leaderboard's student names are blurred.
+- **Team bios** live in `content/team.ts` (no photos). Replace a team name with a person's name to list individuals.
+- **Figures** in `content/site.ts` (`stats`) are carried over from the previous website.
+- **Platform login link:** set `NEXT_PUBLIC_PLATFORM_URL` if the platform moves off `accelminds.duckdns.org`.

@@ -1,26 +1,211 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Brand blue sampled from the AccelMinds logo (#1c18f5) */
+  --color-brand-50: #eef0ff;
+  --color-brand-100: #dfe2ff;
+  --color-brand-200: #c4c8ff;
+  --color-brand-300: #9da2ff;
+  --color-brand-400: #6f70fb;
+  --color-brand-500: #4a45f7;
+  --color-brand-600: #1c18f5;
+  --color-brand-700: #1712d0;
+  --color-brand-800: #1612a6;
+  --color-brand-900: #171683;
+  --color-navy-950: #070b24;
+  --color-navy-900: #0b1033;
+  --color-navy-800: #141b4d;
+  --color-navy-700: #222a63;
+  --color-ink: #0f172a;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--color-ink);
+  background: #ffffff;
+  font-feature-settings: "cv11", "ss01";
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Scroll-reveal using CSS scroll-driven animations: no JS, content stays visible where unsupported */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.35s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in {
+    animation: none;
+  }
+}
+
+/* ---------- 2026 redesign utilities ---------- */
+@theme {
+  --color-violet-glow: #7c5cff;
+  --color-cyan-glow: #38bdf8;
+}
+
+/* Gradient headline text: brand blue → violet → sky */
+.text-gradient {
+  background: linear-gradient(100deg, #6f70fb 0%, #9b7bff 45%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.text-gradient-dark {
+  background: linear-gradient(100deg, #1c18f5 0%, #6a3cf0 55%, #0ea5e9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Soft aurora behind dark heroes */
+.aurora {
+  background:
+    radial-gradient(40% 50% at 20% 10%, rgb(28 24 245 / 0.55), transparent 70%),
+    radial-gradient(35% 45% at 80% 0%, rgb(124 92 255 / 0.45), transparent 70%),
+    radial-gradient(30% 40% at 60% 60%, rgb(56 189 248 / 0.18), transparent 70%);
+  filter: blur(20px);
+}
+.dot-grid {
+  background-image: radial-gradient(rgb(255 255 255 / 0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 20%, black, transparent);
+}
+.dot-grid-light {
+  background-image: radial-gradient(rgb(15 23 42 / 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 30%, black, transparent);
+}
+
+/* Gradient hairline border for highlighted cards */
+.gradient-border {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(120deg, #1c18f5, #9b7bff, #38bdf8) border-box;
+}
+
+/* Infinite logo marquee */
+.marquee {
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Hero product shot: tilted, flattens as it scrolls into view */
+.hero-shot {
+  transform: perspective(1600px) rotateX(14deg) scale(0.96);
+  transform-origin: top center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .hero-shot {
+      animation: hero-flatten linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 45%;
+    }
+  }
+}
+@keyframes hero-flatten {
+  to {
+    transform: perspective(1600px) rotateX(0deg) scale(1);
+  }
+}
+
+/* Smooth FAQ open/close where supported */
+:root {
+  interpolate-size: allow-keywords;
+}
+details::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size 0.3s ease,
+    content-visibility 0.3s allow-discrete;
+}
+details[open]::details-content {
+  block-size: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100% !important;
+  }
+  .marquee-track [data-dup] {
+    display: none;
+  }
+  .hero-shot {
+    transform: none;
+  }
+  details::details-content {
+    transition: none;
+  }
 }
